@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陽光女子合唱團 SUNSHINE WOMEN'S CHOIR｜官方電影介紹網站</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            cream: '#FDF8F5',
+            peach: {
+              light: '#FBECE3',
+              DEFAULT: '#F5D0BC',
+              warm: '#E89B74',
+              deep: '#D96B43',
+              rust: '#C25934',
+            },
+            cocoa: {
+              DEFAULT: '#2D2420',
+              medium: '#5C4D46',
+              light: '#85726A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FDF8F5;
+      color: #2D2420;
+      overflow-x: hidden;
+    }
+
+    /* Magic UI: BlurFade 模糊淡入進場動畫 */
+    .blur-fade {
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(16px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blur-fade.is-visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* Magic UI: ShimmerButton 流光按鈕效果 */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #D96B43 0%, #E89B74 100%);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .shimmer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(217, 107, 67, 0.45);
+    }
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 248, 240, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+    }
+    @keyframes shimmerSweep {
+      0% { left: -60%; }
+      45%, 100% { left: 140%; }
+    }
+
+    /* Magic UI: BorderBeam 暖金流光動態邊框 */
+    .border-beam-wrapper {
+      position: relative;
+      border-radius: 1.25rem;
+      padding: 2px;
+      background: #F0DDD3;
+      overflow: hidden;
+    }
+    .border-beam-glow {
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 270deg,
+        #F59E0B 315deg,
+        #D96B43 345deg,
+        #FFF5EE 360deg
+      );
+      animation: rotateBeam 7s linear infinite;
+    }
+    @keyframes rotateBeam {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Magic UI: MagicCard 滑鼠跟隨暖光聚光燈 */
+    .magic-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      border: 1px solid #F0DDD3;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .magic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(180, 105, 70, 0.18);
+      border-color: #E89B74;
+    }
+    .magic-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(245, 194, 166, 0.38),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .magic-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 細膩紙張紋理質感 */
+    .paper-texture {
+      background-image: radial-gradient(rgba(184, 107, 72, 0.08) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach-warm/30 selection:text-cocoa">
+
+  <!-- 頂部導覽列 (Glassmorphism shadcn 風格) -->
+  <header class="sticky top-0 z-40 w-full bg-cream/85 backdrop-blur-md border-b border-[#EED9CE]/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-peach-deep to-peach-warm flex items-center justify-center text-white font-serif font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          陽
+        </span>
+        <div>
+          <span class="font-serif font-bold text-base sm:text-lg tracking-wide text-cocoa">陽光女子合唱團</span>
+          <span class="hidden md:inline-block text-[11px] tracking-[0.2em] text-cocoa-light ml-2 uppercase">Sunshine Women's Choir</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cocoa-medium">
+        <a href="#synopsis" class="hover:text-peach-deep transition-colors">劇情與資訊</a>
+        <a href="#cast" class="hover:text-peach-deep transition-colors">演員陣容</a>
+        <a href="#gallery" class="hover:text-peach-deep transition-colors">海報與劇照</a>
+      </nav>
+
+      <button onclick="openTrailerModal()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full bg-peach-light text-peach-rust hover:bg-peach transition-colors border border-peach-warm/40">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        觀看預告
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO 主視覺區塊 -->
+  <section class="relative pt-10 pb-20 lg:py-20 bg-gradient-to-b from-[#F5D0BC]/65 via-[#FBECE3]/75 to-cream paper-texture overflow-hidden">
+    <!-- 背景柔光裝飾圓 -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-200/30 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-32 w-80 h-80 rounded-full bg-peach-warm/25 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- 左側：精緻電影海報視覺卡片 (支援點擊替換上傳海報) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="blur-fade w-full max-w-[350px]" style="transition-delay: 0.05s;">
+            <div id="poster-card" class="relative rounded-2xl overflow-hidden shadow-[0_24px_55px_rgba(180,105,70,0.28)] border-[5px] border-white bg-[#E7B798] aspect-[2/3] flex flex-col justify-between p-6 text-white select-none group">
+              <!-- 若使用者上傳海報則顯示於此 -->
+              <img id="custom-poster-img" src="" alt="陽光女子合唱團海報" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+
+              <!-- 預設藝術排版海報設計 (還原電影海報蜜桃暖陽視覺) -->
+              <div class="absolute inset-0 bg-gradient-to-b from-[#E3AC8B] via-[#EBBFA3] to-[#D99B78] z-0"></div>
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#7A4B35]/75 via-[#A86B4C]/30 to-transparent z-0"></div>
+
+              <!-- 海報頂部 8 位主演名單 -->
+              <div class="relative z-10 text-center">
+                <p class="text-[11px] sm:text-xs tracking-[0.14em] font-medium text-white/95 drop-shadow-sm">
+                  陳意涵　翁倩玉　鍾欣凌　安心亞　孫淑媚　苗可麗　陳庭妮　何曼希
+                </p>
+              </div>
+
+              <!-- 海報中段片名與導演編劇 -->
+              <div class="relative z-10 my-auto pt-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="text-left space-y-2 pt-1">
+                    <div class="flex items-center gap-2 text-[11px] text-white/95">
+                      <div>
+                        <span class="block text-[9px] opacity-80">導演</span>
+                        <span class="font-serif font-bold text-sm">林孝謙</span>
+                      </div>
+                      <span class="opacity-60 text-xs">×</span>
+                      <div>
+                        <span class="block text-[9px] opacity-80">編劇</span>
+                        <span class="font-serif font-bold text-sm">呂安弦</span>
+                      </div>
+                    </div>
+                    <p class="text-xs font-medium text-[#9A3B1E] bg-white/75 backdrop-blur-xs px-2 py-1 rounded-md inline-block shadow-xs">
+                      這首歌，我想唱給最深愛的你
+                    </p>
+                  </div>
+
+                  <div class="text-right leading-none">
+                    <div class="font-serif font-black text-4xl sm:text-[42px] tracking-tight drop-shadow-md">
+                      陽光<span class="inline-block">女子</span>
+                    </div>
+                    <div class="flex items-center justify-end gap-1.5 mt-1">
+                      <span class="text-[9px] leading-tight text-left font-bold tracking-wider uppercase text-white/95">
+                        SUNSHINE<br>WOMEN'S<br>CHOIR
+                      </span>
+                      <span class="font-serif font-black text-4xl sm:text-[42px] tracking-tight drop-shadow-md">
+                        合唱團
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 溫暖音符與育兒室剪影插畫裝飾 -->
+                <div class="mt-8 flex justify-center">
+                  <svg class="w-48 h-28 text-white/90 drop-shadow" viewBox="0 0 240 120" fill="none">
+                    <!-- 暖陽半圓光暈 -->
+                    <circle cx="120" cy="95" r="56" fill="url(#sunGrad)" fill-opacity="0.45"/>
+                    <!-- 鋼琴鍵盤剪影 -->
+                    <rect x="68" y="88" width="104" height="16" rx="4" fill="#FFF8F3" fill-opacity="0.9"/>
+                    <line x1="84" y1="88" x2="84" y2="98" stroke="#C25934" stroke-width="2"/>
+                    <line x1="100" y1="88" x2="100" y2="98" stroke="#C25934" stroke-width="2"/>
+                    <line x1="116" y1="88" x2="116" y2="98" stroke="#C25934" stroke-width="2"/>
+                    <line x1="132" y1="88" x2="132" y2="98" stroke="#C25934" stroke-width="2"/>
+                    <line x1="148" y1="88" x2="148" y2="98" stroke="#C25934" stroke-width="2"/>
+                    <!-- 飄揚的音符 -->
+                    <path d="M90 55V30L108 25V50" stroke="#FFF8F3" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="86" cy="55" r="4.5" fill="#FFF8F3"/>
+                    <circle cx="104" cy="50" r="4.5" fill="#FFF8F3"/>
+                    <path d="M145 45V24L158 20" stroke="#FFF8F3" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="141" cy="45" r="4" fill="#FFF8F3"/>
+                    <defs>
+                      <radialGradient id="sunGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 95) rotate(90) scale(56)">
+                        <stop stop-color="#FFF7ED"/>
+                        <stop offset="1" stop-color="#FFF7ED" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 海報底部檔期資訊 -->
+              <div class="relative z-10 border-t border-white/35 pt-3 flex items-center justify-between text-xs font-bold tracking-wider">
+                <span>12/24–28 <span class="font-normal text-white/90">搶先口碑場</span></span>
+                <span>12/31 <span class="font-normal text-white/90">正式上映</span></span>
+              </div>
+            </div>
+
+            <!-- 互動小工具：讓使用者可上傳自己的海報圖檔預覽 -->
+            <div class="mt-3 flex items-center justify-center gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 text-xs text-cocoa-medium hover:text-peach-deep bg-white/80 hover:bg-white px-3.5 py-1.5 rounded-full border border-[#EED9CE] shadow-2xs transition-all">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>替換上傳電影海報圖檔</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handlePosterUpload(event)" />
+              </label>
+              <button id="reset-poster-btn" onclick="resetPoster()" class="hidden text-xs text-cocoa-light hover:text-cocoa underline">
+                恢復預設
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：電影標題、標語與 ShimmerButton 預告片行動區 -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="blur-fade flex flex-wrap justify-center lg:justify-start gap-2" style="transition-delay: 0.12s;">
+            <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-peach-warm/20 text-[#9A4E2B] border border-peach-warm/30">劇情</span>
+            <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-peach-warm/20 text-[#9A4E2B] border border-peach-warm/30">音樂</span>
+            <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-peach-warm/20 text-[#9A4E2B] border border-peach-warm/30">溫馨催淚</span>
+            <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-800 border border-amber-500/25">★ 金馬獎最佳女配角肯定</span>
+          </div>
+
+          <div class="blur-fade space-y-2" style="transition-delay: 0.22s;">
+            <p class="text-xs sm:text-sm font-bold tracking-[0.28em] text-[#B86B48] uppercase">
+              SUNSHINE WOMEN'S CHOIR
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-cocoa leading-tight">
+              陽光女子合唱團
+            </h1>
+          </div>
+
+          <div class="blur-fade space-y-4" style="transition-delay: 0.32s;">
+            <p class="text-xl sm:text-2xl font-serif font-bold text-peach-rust flex items-center justify-center lg:justify-start gap-2">
+              <svg class="w-5 h-5 text-peach-deep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+              「這首歌，我想唱給最深愛的你」
+            </p>
+            <p class="text-cocoa-medium text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              金獎組合導演 <strong class="text-cocoa font-bold">林孝謙</strong> × 編劇 <strong class="text-cocoa font-bold">呂安弦</strong> 再度攜手，集結陳意涵、翁倩玉、鍾欣凌、孫淑媚、安心亞、苗可麗、陳庭妮、何曼希等 8 位跨世代實力派女星真情共演。
+            </p>
+          </div>
+
+          <!-- ShimmerButton 與上映檔期膠囊 -->
+          <div class="blur-fade pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4" style="transition-delay: 0.42s;">
+            <button onclick="openTrailerModal()" class="shimmer-btn rounded-full px-7 py-3.5 text-white font-bold text-base shadow-lg inline-flex items-center gap-2.5 cursor-pointer">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>觀看官方正式預告</span>
+            </button>
+
+            <div class="inline-flex items-center gap-2 text-xs sm:text-sm text-cocoa-medium bg-white/90 backdrop-blur-xs px-4 py-3 rounded-full border border-[#EED9CE] shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-peach-deep animate-pulse"></span>
+              <span><strong class="text-peach-rust">12/24–28</strong> 搶先口碑場 ｜ <strong class="text-peach-rust">12/31</strong> 全台正式上映</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 劇情簡介 & 電影上映資訊 (shadcn Tabs + Magic UI BorderBeam) -->
+  <section id="synopsis" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- 左側：互動切換 Tabs (劇情簡介 / 電影亮點與獎項 / 電影原聲帶) -->
+      <div class="lg:col-span-7 blur-fade">
+        <div class="inline-flex p-1.5 rounded-xl bg-[#F3E5DD] border border-[#E8D4C8] mb-6 w-full sm:w-auto">
+          <button onclick="switchTab('story')" id="tab-btn-story" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-white text-cocoa shadow-2xs transition-all">
+            劇情簡介
+          </button>
+          <button onclick="switchTab('highlights')" id="tab-btn-highlights" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium text-cocoa-medium hover:text-cocoa transition-all">
+            電影亮點與獎項
+          </button>
+          <button onclick="switchTab('soundtrack')" id="tab-btn-soundtrack" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-medium text-cocoa-medium hover:text-cocoa transition-all">
+            電影原聲帶
+          </button>
+        </div>
+
+        <!-- Tab 1: 劇情簡介 -->
+        <div id="tab-content-story" class="tab-panel space-y-5">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">高牆之內，用歌聲守護最深愛的你</h2>
+          <p class="text-[#4A3D37] leading-loose text-base sm:text-lg">
+            長期遭受家暴的<strong class="text-cocoa font-semibold">李惠貞（陳意涵 飾）</strong>，在一次意外失手後入獄服刑，並在獄中產下女兒「芸熙」。在冰冷嚴肅的高牆內，她與性格迥異的獄友們——阿珮、阿蘭、王姐，以及昔日知名歌手出身的<strong class="text-cocoa font-semibold">「玉英奶奶」（翁倩玉 飾）</strong>，在日常的相互扶持中建立起如同家人般的深厚情誼。
+          </p>
+          <p class="text-[#4A3D37] leading-loose text-base sm:text-lg">
+            隨著女兒「芸熙」即將年滿出監、面臨送養的倒數時刻，這群各自背負過往傷痛與遺憾的女性決定組成<strong class="text-peach-rust font-semibold">「陽光女子合唱團」</strong>。她們從五音不全、彼此磨合開始，跨越重重制度與心防的阻礙，只為在分離之前，用最真摯動人的歌聲，為孩子獻上一份能陪伴一生的溫暖禮物。
+          </p>
+        </div>
+
+        <!-- Tab 2: 電影亮點與獎項 -->
+        <div id="tab-content-highlights" class="tab-panel hidden space-y-4">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">四大必看口碑亮點</h2>
+          <div class="space-y-3.5 pt-1">
+            <div class="p-4 rounded-xl bg-white border border-[#F0DDD3] flex items-start gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-peach-light text-peach-deep flex items-center justify-center font-bold shrink-0 mt-0.5">01</span>
+              <div>
+                <h3 class="font-bold text-cocoa text-base">催淚金獎編導組合再度攜手</h3>
+                <p class="text-sm text-cocoa-medium mt-1 leading-relaxed">《比悲傷更悲傷的故事》億萬票房導演林孝謙、編劇呂安弦再度聯手，以細膩溫柔的筆觸描繪女性情誼與無私母愛。</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#F0DDD3] flex items-start gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-peach-light text-peach-deep flex items-center justify-center font-bold shrink-0 mt-0.5">02</span>
+              <div>
+                <h3 class="font-bold text-cocoa text-base">國寶級巨星翁倩玉睽違 47 年重返台灣大銀幕</h3>
+                <p class="text-sm text-cocoa-medium mt-1 leading-relaxed">翁倩玉飾演合唱團靈魂指揮「玉英奶奶」，展現深厚音樂底蘊與動人演技，並以此片榮獲金馬獎最佳女配角殊榮。</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-[#F0DDD3] flex items-start gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-peach-light text-peach-deep flex items-center justify-center font-bold shrink-0 mt-0.5">03</span>
+              <div>
+                <h3 class="font-bold text-cocoa text-base">8 位跨世代實力派女星同台飆戲</h3>
+                <p class="text-sm text-cocoa-medium mt-1 leading-relaxed">陳意涵、鍾欣凌、孫淑媚、安心亞、苗可麗、陳庭妮與新人何曼希，每位角色都有鮮明故事線，笑中帶淚。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 電影原聲帶 -->
+        <div id="tab-content-soundtrack" class="tab-panel hidden space-y-4">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa">動人合唱曲目與主題曲</h2>
+          <p class="text-sm text-cocoa-medium">電影中多首曲目皆由演員親自進錄音室練唱與現場收音，傳遞最真實的情感溫度：</p>
+          <div class="space-y-3 pt-1">
+            <div class="p-4 rounded-xl bg-white border border-[#F0DDD3] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-peach-deep to-peach-warm text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-cocoa">〈再見的時候〉— 電影感人主題曲</h4>
+                  <p class="text-xs text-cocoa-light mt-0.5">「就算未來的路不能陪你走，這首歌會替我抱緊你。」</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-peach-light text-peach-rust shrink-0">主題曲</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-[#F0DDD3] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-peach-light text-peach-deep flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-cocoa">〈陽光下的約定〉— 陽光女子合唱團公演曲</h4>
+                  <p class="text-xs text-cocoa-light mt-0.5">「當陽光灑進窗台，我們都是彼此生命裡的光。」</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F5E8E1] text-cocoa-medium shrink-0">合唱插曲</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：電影上映資訊卡 (Magic UI BorderBeam 暖金流光動態邊框) -->
+      <div class="lg:col-span-5 blur-fade" style="transition-delay: 0.15s;">
+        <div class="border-beam-wrapper shadow-[0_14px_40px_-15px_rgba(180,105,70,0.22)]">
+          <div class="border-beam-glow"></div>
+          <div class="relative z-10 rounded-[18px] bg-white p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-serif text-xl font-bold text-cocoa flex items-center gap-2">
+                <svg class="w-5 h-5 text-peach-deep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+                電影上映資訊
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-peach-light text-peach-rust">台灣上映</span>
+            </div>
+
+            <dl class="divide-y divide-[#F5E8E1] text-sm sm:text-base">
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <dt class="text-cocoa-light flex items-center gap-2 shrink-0">
+                  <svg class="w-4 h-4 text-peach-warm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  搶先口碑場
+                </dt>
+                <dd class="font-semibold text-cocoa text-right">2025-12-24 ~ 12-28</dd>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <dt class="text-cocoa-light flex items-center gap-2 shrink-0">
+                  <svg class="w-4 h-4 text-peach-deep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                  正式上映
+                </dt>
+                <dd class="font-bold text-peach-rust text-right">2025-12-31 全台上映</dd>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <dt class="text-cocoa-light flex items-center gap-2 shrink-0">
+                  <svg class="w-4 h-4 text-peach-warm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  片長
+                </dt>
+                <dd class="font-medium text-cocoa text-right">135 分鐘</dd>
+              </div>
+
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <dt class="text-cocoa-light shrink-0">導演 / 編劇</dt>
+                <dd class="font-medium text-cocoa text-right">林孝謙 / 呂安弦</dd>
+              </div>
+
+              <div class="pt-3.5 flex items-start justify-between gap-4">
+                <dt class="text-cocoa-light flex items-center gap-2 shrink-0">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                  榮譽紀錄
+                </dt>
+                <dd class="font-semibold text-amber-800 text-right">金馬獎最佳女配角</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. 演員與角色介紹 (Magic UI MagicCard 滑鼠跟隨暖光聚光燈) -->
+  <section id="cast" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 blur-fade">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] text-peach-deep uppercase">CAST & CHARACTERS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">演員與角色介紹</h2>
+        <p class="text-cocoa-medium mt-2 text-sm sm:text-base">
+          移動滑鼠感受暖陽聚光燈特效，點擊卡片可查看角色故事與劇中金句
+        </p>
+      </div>
+    </div>
+
+    <div id="cast-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 由 JavaScript 動態渲染 8 位主演 MagicCard -->
+    </div>
+  </section>
+
+  <!-- 4. 精選劇照與海報 GALLERY (Bento Grid 拼貼 + 點擊放大燈箱) -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 pb-24">
+    <div class="mb-10 blur-fade">
+      <span class="text-xs font-bold tracking-[0.2em] text-peach-deep uppercase">GALLERY & STILLS</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">電影海報與精選劇照</h2>
+      <p class="text-cocoa-medium mt-2 text-sm sm:text-base">點擊任一劇照卡片可開啟全螢幕高畫質燈箱檢視</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[230px]">
+      <!-- Bento Card 1: 大圖海報意象 -->
+      <div onclick="openGalleryModal(0)" class="blur-fade group relative md:col-span-2 md:row-span-2 rounded-2xl overflow-hidden cursor-zoom-in border border-[#EED9CE] bg-gradient-to-br from-[#E5AE8D] via-[#F2C9B0] to-[#D9946C] p-6 flex flex-col justify-between">
+        <div class="flex justify-between items-start z-10">
+          <span class="px-3 py-1 rounded-full bg-white/85 text-peach-rust text-xs font-bold">官方主視覺海報</span>
+          <span class="w-8 h-8 rounded-full bg-black/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+          </span>
+        </div>
+        <!-- 溫暖育兒室與合唱團剪影藝術插畫 -->
+        <div class="my-auto flex flex-col items-center text-center text-white z-10">
+          <div class="w-24 h-24 rounded-full bg-white/25 backdrop-blur-xs flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-black drop-shadow-sm">陽光女子合唱團</h3>
+          <p class="text-sm text-white/95 mt-1">「這首歌，我想唱給最深愛的你」</p>
+        </div>
+        <div class="z-10 flex items-center justify-between text-white/95 text-xs font-medium border-t border-white/30 pt-3">
+          <span>陳意涵 × 翁倩玉 × 鍾欣凌 × 安心亞 × 孫淑媚 × 苗可麗 × 陳庭妮 × 何曼希</span>
+        </div>
+      </div>
+
+      <!-- Bento Card 2 -->
+      <div onclick="openGalleryModal(1)" class="blur-fade group relative md:col-span-2 md:row-span-1 rounded-2xl overflow-hidden cursor-zoom-in border border-[#EED9CE] bg-gradient-to-r from-[#F7D7C4] to-[#FBECE3] p-6 flex flex-col justify-between" style="transition-delay: 0.1s;">
+        <div class="flex justify-between items-center">
+          <span class="px-2.5 py-0.5 rounded-full bg-white/80 text-cocoa-medium text-xs font-semibold">劇照 01</span>
+          <span class="text-xs text-peach-rust font-medium group-hover:underline">點擊放大 →</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-peach-deep/15 text-peach-deep flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-cocoa">監獄育兒室的溫馨日常</h4>
+            <p class="text-xs sm:text-sm text-cocoa-medium mt-1">玉英奶奶、惠貞、王姐與阿蘭圍著小芸熙彈奏玩具琴，高牆內最柔軟的時光。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Card 3 -->
+      <div onclick="openGalleryModal(2)" class="blur-fade group relative md:col-span-1 md:row-span-1 rounded-2xl overflow-hidden cursor-zoom-in border border-[#EED9CE] bg-gradient-to-br from-[#F3C6AC] to-[#E89B74]/40 p-5 flex flex-col justify-between" style="transition-delay: 0.18s;">
+        <span class="self-start px-2.5 py-0.5 rounded-full bg-white/80 text-cocoa-medium text-xs font-semibold">劇照 02</span>
+        <div>
+          <h4 class="font-serif font-bold text-base text-cocoa">玉英奶奶指導練唱</h4>
+          <p class="text-xs text-cocoa-medium mt-1">從五音不全到完美合聲的動人蛻變。</p>
+        </div>
+      </div>
+
+      <!-- Bento Card 4 -->
+      <div onclick="openGalleryModal(3)" class="blur-fade group relative md:col-span-1 md:row-span-1 rounded-2xl overflow-hidden cursor-zoom-in border border-[#EED9CE] bg-gradient-to-br from-[#FBECE3] to-[#F5D0BC] p-5 flex flex-col justify-between" style="transition-delay: 0.24s;">
+        <span class="self-start px-2.5 py-0.5 rounded-full bg-white/80 text-cocoa-medium text-xs font-semibold">劇照 03</span>
+        <div>
+          <h4 class="font-serif font-bold text-base text-cocoa">跨越圍牆的公演舞台</h4>
+          <p class="text-xs text-cocoa-medium mt-1">聚光燈下，為最深愛的孩子唱出生命之歌。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 Footer -->
+  <footer class="border-t border-[#EED9CE] bg-[#F8EFEA] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cocoa-light">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-cocoa">陽光女子合唱團</span>
+        <span>SUNSHINE WOMEN'S CHOIR</span>
+      </div>
+      <p>導演 林孝謙 × 編劇 呂安弦 ｜ 12/24–28 搶先口碑場 ｜ 12/31 正式上映</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: 官方預告片燈箱 (shadcn Dialog 風格) -->
+  <div id="trailer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4" onclick="closeTrailerModal(event)">
+    <div class="relative w-full max-w-4xl rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800 text-white">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-peach-deep"></span>
+          <h3 class="font-serif font-bold text-sm sm:text-base">《陽光女子合唱團》官方正式預告片</h3>
+        </div>
+        <button onclick="closeTrailerModal()" class="w-8 h-8 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="relative aspect-video w-full bg-black">
+        <iframe
+          id="trailer-iframe"
+          src=""
+          title="陽光女子合唱團 官方預告片"
+          class="w-full h-full"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 演員角色詳情燈箱 -->
+  <div id="actor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="closeActorModal(event)">
+    <div class="relative w-full max-w-lg rounded-2xl bg-cream border border-[#EED9CE] p-6 sm:p-8 shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeActorModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full text-cocoa-light hover:text-cocoa hover:bg-peach-light flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <div id="actor-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 劇照全螢幕燈箱 -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4" onclick="closeGalleryModal(event)">
+    <div class="relative w-full max-w-3xl rounded-2xl bg-cream border border-[#EED9CE] p-4 sm:p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="gallery-modal-title" class="font-serif font-bold text-lg text-cocoa"></h3>
+        <button onclick="closeGalleryModal()" class="w-8 h-8 rounded-full text-cocoa-light hover:text-cocoa hover:bg-peach-light flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+      <div id="gallery-modal-visual" class="rounded-xl overflow-hidden"></div>
+      <p id="gallery-modal-desc" class="text-sm text-cocoa-medium mt-4 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    // 8 位主演完整資料庫
+    const CAST_DATA = [
+      {
+        name: "陳意涵",
+        role: "飾 李惠貞（編號 8112）",
+        tag: "母親與發起人",
+        shortDesc: "在獄中產下女兒芸熙的母親，為了給女兒留下美好回憶而發起合唱團。",
+        fullBio: "因長期遭受家暴意外失手入獄，在鐵窗內生下女兒「芸熙」。面對女兒即將被送養的倒數日子，她鼓起勇氣向獄方申請成立合唱團，希望用歌聲告訴女兒媽媽永遠愛她。",
+        quote: "「就算不能陪在妳身邊長大，媽媽也要把最溫暖的歌聲留在妳心裡。」"
+      },
+      {
+        name: "翁倩玉",
+        role: "飾 楊玉英（編號 8024）",
+        tag: "合唱團靈魂指揮",
+        shortDesc: "昔日知名歌手與鋼琴家，在獄中擔任合唱團指揮「玉英奶奶」。",
+        fullBio: "曾是享譽樂壇的音樂家，因過往事件入獄服刑多年，內心封閉且與家人疏離。在惠貞與獄友的真誠打動下，她重新坐回鋼琴前，成為「陽光女子合唱團」最溫柔而堅定的靈魂支柱。",
+        quote: "「音樂沒有圍牆，只要心裡有光，哪裡都是舞台。」"
+      },
+      {
+        name: "鍾欣凌",
+        role: "飾 王美麗（王姐）",
+        tag: "舍房暖心大姐",
+        shortDesc: "舍房裡的暖心大姐頭，總是用幽默化解獄友間的緊張氣氛。",
+        fullBio: "在獄中資歷最深、最照顧新人的王姐，看似大剌剌且愛開玩笑，實則擁有一顆比誰都柔軟的心，是照顧小芸熙與凝聚合唱團向心力的重要力量。",
+        quote: "「哭也是一天，笑也是一天，不如大家一起大聲唱！」"
+      },
+      {
+        name: "孫淑媚",
+        role: "飾 黃珮瀅（阿珮）",
+        tag: "高音擔當",
+        shortDesc: "刀子嘴豆腐心的獄友，在合唱團排練中逐漸敞開心房。",
+        fullBio: "起初對成立合唱團抱持懷疑態度，總愛吐槽眾人，卻在練唱過程中展現驚人的歌唱天賦，成為合唱團不可或缺的高音主唱。",
+        quote: "「別看我這樣，唱起歌來我可是不會輸給任何人的。」"
+      },
+      {
+        name: "安心亞",
+        role: "飾 邱秀蘭（阿蘭）",
+        tag: "活力氣氛擔當",
+        shortDesc: "直率爽朗的獄友，用滿滿活力成為合唱團的開心果。",
+        fullBio: "性格單純直接、講義氣的阿蘭，每次練唱都全力以赴，雖然偶爾節拍慢半拍，卻用最真誠的笑容感染了身邊每一位夥伴。",
+        quote: "「只要大家在一起，再難的合聲我們都練得起來！」"
+      },
+      {
+        name: "苗可麗",
+        role: "飾 方麗（方科長）",
+        tag: "嚴厲卻溫柔的守護者",
+        shortDesc: "外表嚴厲、內心柔軟的監獄管理人員，默默守護著合唱團。",
+        fullBio: "在規矩森嚴的女子監獄中，方科長總以冷靜嚴格的態度面對受刑人，但看見這群女性為了孩子努力改變的模樣，她在關鍵時刻伸出援手促成公演。",
+        quote: "「規矩是死的，但人心是活的，別辜負你們自己。」"
+      },
+      {
+        name: "陳庭妮",
+        role: "飾 陳育雯",
+        tag: "關鍵陪伴者",
+        shortDesc: "陪伴這群女性走過低潮與成長的重要關鍵人物。",
+        fullBio: "在制度與人性之間奔走協調，見證了陽光女子合唱團從無到有的奇蹟歷程，幫助她們連結高牆內外的愛與希望。",
+        quote: "「每個人都值得擁有重新被愛與被聽見的機會。」"
+      },
+      {
+        name: "何曼希",
+        role: "飾 劉宥芯（編號 8918）",
+        tag: "新生代新血",
+        shortDesc: "新入獄的年輕女孩，從起初的防備衝撞到最終融入大家庭。",
+        fullBio: "帶著滿身刺與對世界的不信任進入監獄，原本拒絕與任何人交心，卻在育兒室與合唱團的歌聲中找回久違的歸屬感。",
+        quote: "「原來被一群人接住，是這麼溫暖的感覺。」"
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        title: "《陽光女子合唱團》官方主視覺海報",
+        desc: "以溫暖蜜桃橘與晨光色調呈現監獄育兒室的溫馨日常，8 位女性用愛與歌聲陪伴小芸熙長大。",
+        gradient: "from-[#E3AC8B] via-[#EBBFA3] to-[#D99B78]"
+      },
+      {
+        title: "監獄育兒室的溫馨日常",
+        desc: "在充滿童趣拼圖與手作掛飾的育兒室裡，玉英奶奶（翁倩玉 飾）、李惠貞（陳意涵 飾）、王姐（鍾欣凌 飾）與阿蘭（安心亞 飾）陪伴小芸熙彈奏玩具電子琴，展現高牆內最動人的親情與友情。",
+        gradient: "from-[#F5D0BC] via-[#FBECE3] to-[#E89B74]"
+      },
+      {
+        title: "玉英奶奶指導合唱團練唱",
+        desc: "昔日音樂家玉英奶奶重新拾起指揮棒與琴鍵，帶領五音不全的獄友們一步步唱出和諧動人的旋律。",
+        gradient: "from-[#E89B74] via-[#F3C6AC] to-[#FBECE3]"
+      },
+      {
+        title: "跨越圍牆的年度公演舞台",
+        desc: "陽光女子合唱團站上夢想已久的公演舞台，將這首〈再見的時候〉獻給最深愛的家人與孩子。",
+        gradient: "from-[#D96B43] via-[#E89B74] to-[#F5D0BC]"
+      }
+    ];
+
+    // 渲染 8 張 MagicCard 演員卡片
+    function renderCastCards() {
+      const grid = document.getElementById("cast-grid");
+      grid.innerHTML = CAST_DATA.map((actor, idx) => `
+        <div
+          onclick="openActorModal(${idx})"
+          onmousemove="handleMagicCardMove(event, this)"
+          class="magic-card blur-fade cursor-pointer p-6 flex flex-col justify-between group"
+          style="transition-delay: ${0.06 * idx}s;"
+        >
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#F5D0BC] to-[#E89B74] flex items-center justify-center font-serif text-xl font-bold text-white shadow-xs border-2 border-white group-hover:scale-105 transition-transform">
+                ${actor.name[0]}
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-peach-light text-peach-rust">
+                ${actor.tag}
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-cocoa group-hover:text-peach-rust transition-colors">
+              ${actor.name}
+            </h3>
+            <p class="text-xs sm:text-sm font-semibold text-peach-deep mt-1">
+              ${actor.role}
+            </p>
+            <p class="text-sm text-cocoa-medium mt-3 leading-relaxed">
+              ${actor.shortDesc}
+            </p>
+          </div>
+          <div class="relative z-10 mt-5 pt-3 border-t border-[#F5E8E1] flex items-center justify-between text-xs font-semibold text-cocoa-light group-hover:text-peach-deep transition-colors">
+            <span>查看角色故事與金句</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // MagicCard 滑鼠跟隨聚光燈座標計算
+    function handleMagicCardMove(e, card) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mouse-x", `${x}px`);
+      card.style.setProperty("--mouse-y", `${y}px`);
+    }
+
+    // Tabs 切換邏輯
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-content-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-white", "text-cocoa", "font-bold", "shadow-2xs");
+        btn.classList.add("text-cocoa-medium", "font-medium");
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove("text-cocoa-medium", "font-medium");
+      activeBtn.classList.add("bg-white", "text-cocoa", "font-bold", "shadow-2xs");
+    }
+
+    // 預告片 Modal 控制
+    function openTrailerModal() {
+      const modal = document.getElementById("trailer-modal");
+      const iframe = document.getElementById("trailer-iframe");
+      iframe.src = "https://www.youtube.com/embed/9okuA5dRl-s?si=RBq_FrY6xh5RbbBp&autoplay=1";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeTrailerModal() {
+      const modal = document.getElementById("trailer-modal");
+      const iframe = document.getElementById("trailer-iframe");
+      iframe.src = "";
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // 演員詳情 Modal 控制
+    function openActorModal(idx) {
+      const actor = CAST_DATA[idx];
+      const body = document.getElementById("actor-modal-body");
+      body.innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-peach-deep to-peach-warm flex items-center justify-center font-serif text-2xl font-bold text-white shadow-md shrink-0">
+            ${actor.name[0]}
+          </div>
+          <div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-peach-light text-peach-rust">${actor.tag}</span>
+            <h3 class="font-serif text-2xl font-bold text-cocoa mt-1">${actor.name}</h3>
+            <p class="text-sm font-semibold text-peach-deep">${actor.role}</p>
+          </div>
+        </div>
+        <p class="text-cocoa-medium text-sm sm:text-base leading-relaxed mb-5">
+          ${actor.fullBio}
+        </p>
+        <div class="p-4 rounded-xl bg-peach-light/70 border border-peach-warm/30">
+          <p class="font-serif text-sm sm:text-base font-bold text-peach-rust italic">
+            ${actor.quote}
+          </p>
+        </div>
+      `;
+      const modal = document.getElementById("actor-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeActorModal() {
+      const modal = document.getElementById("actor-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Gallery 燈箱控制
+    function openGalleryModal(idx) {
+      const item = GALLERY_ITEMS[idx];
+      document.getElementById("gallery-modal-title").textContent = item.title;
+      document.getElementById("gallery-modal-desc").textContent = item.desc;
+      document.getElementById("gallery-modal-visual").innerHTML = `
+        <div class="w-full h-72 sm:h-96 bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white p-8 text-center">
+          <p class="text-xs tracking-[0.25em] uppercase opacity-90 mb-2">SUNSHINE WOMEN'S CHOIR</p>
+          <h4 class="font-serif text-2xl sm:text-4xl font-black drop-shadow-sm">${item.title}</h4>
+          <p class="mt-3 text-sm sm:text-base text-white/95 max-w-md">「這首歌，我想唱給最深愛的你」</p>
+        </div>
+      `;
+      const modal = document.getElementById("gallery-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeGalleryModal() {
+      const modal = document.getElementById("gallery-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // 使用者自訂上傳海報預覽功能
+    function handlePosterUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById("custom-poster-img");
+        img.src = e.target.result;
+        img.classList.remove("hidden");
+        document.getElementById("reset-poster-btn").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+    function resetPoster() {
+      const img = document.getElementById("custom-poster-img");
+      img.src = "";
+      img.classList.add("hidden");
+      document.getElementById("reset-poster-btn").classList.add("hidden");
+    }
+
+    // BlurFade 捲動視窗進場偵測
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCastCards();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".blur-fade").forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
